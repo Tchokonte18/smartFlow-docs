@@ -59,6 +59,7 @@ describe("POST /api/auth/register", () => {
 
   it("never returns the password or the hash (TC-REG-11)", async () => {
     const res = await request(app).post("/api/auth/register").send(validUser);
+    expect(res.status).toBe(201);
     expect(res.body).not.toHaveProperty("password");
     expect(res.body).not.toHaveProperty("passwordHash");
     expect(JSON.stringify(res.body)).not.toContain(validUser.password);
